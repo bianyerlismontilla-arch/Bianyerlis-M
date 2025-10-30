@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+}
+#resultado {
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: 50%;
+    margin: 40px auto;
+    background-color: #fff;
+}
+.excelente {
+    color: green;
+    font-weight: bold;
+}
+.aceptable {
+    color: orange;
+    font-weight: bold;
+}
+.bajo {
+    color: red;
+    font-weight: bold;
+}
+</style>
+
+<h1 style="text-align: center;">Control de Producción</h1>
+<div id="resultado"></div>
+
+<script>
+    // Ingreso del nombre del operario
+    let operario = prompt("Ingrese el nombre del operario:");
+
+    // Variables generales
+    let totalPiezas = 0;
+    let costoTotal = 0;
+    let registros = [];
+    let dia = 1;
+
+    // Bucle para registrar varios días
+    while (true) {
+      // Preguntar tipo de producto cada día
+    let producto = prompt(`Ingrese el tipo de producto para el día ${dia} (A, B, C):`);
+    let costoUnitario;
+
+    switch (producto.toUpperCase()) {
+        case "A":
+        costoUnitario = 5000;
+        break;
+        case "B":
+        costoUnitario = 7000;
+        break;
+        case "C":
+        costoUnitario = 10000;
+        break;
+        default:
+        alert("Producto no válido, se asignará costo 0.");
+        costoUnitario = 0;
+    }
+
+      // Registrar piezas producidas
+    let piezas = parseInt(prompt(`Ingrese la cantidad de piezas producidas el día ${dia}:`));
+
+      // Guardar en el arreglo de registros
+    registros.push({
+        producto: producto.toUpperCase(),
+        piezas: piezas,
+        costoUnitario: costoUnitario
+    });
+
+      // Sumar totales
+    totalPiezas += piezas;
+      costoTotal += piezas * costoUnitario;
+
+      // Preguntar si desea registrar otro día
+    let respuesta = prompt("¿Desea registrar otro día? (si/no)");
+    if (respuesta.toLowerCase() !== "si") {
+        break;
+    }
+    dia++;
+    }
+
+    // Evaluar rendimiento
+    let rendimiento;
+    if (totalPiezas < 50) {
+    rendimiento = "Bajo rendimiento";
+    claseRendimiento = "bajo";
+    } else if (totalPiezas <= 100) {
+    rendimiento = "Rendimiento aceptable";
+    claseRendimiento = "aceptable";
+    } else {
+    rendimiento = "Rendimiento excelente";
+    claseRendimiento = "excelente";
+    }
+
+    // Mostrar resultados
+    let resultadoHTML = `
+    <h2>Resultados</h2>
+    <p><strong>Operario:</strong> ${operario}</p>
+    `;
+
+    for (let i = 0; i < registros.length; i++) {
+    resultadoHTML += `
+        <p>Día ${i + 1}: ${registros[i].piezas} piezas 
+        (${registros[i].producto} - $${registros[i].costoUnitario.toLocaleString()})</p>
+    `;
+    }
+
+    resultadoHTML += `
+    <hr>
+    <p><strong>Total piezas:</strong> ${totalPiezas}</p>
+    <p><strong>Costo total:</strong> $${costoTotal.toLocaleString()}</p>
+    <p class="${claseRendimiento}"><strong>${rendimiento}</strong></p>
+    `;
+
+    document.getElementById("resultado").innerHTML = resultadoHTML;
+</script>
+</body>
+</html>
